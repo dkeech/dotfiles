@@ -8,7 +8,7 @@
                 },
                 "rules": [
                     {
-                        "description": "Right Option + [ / ] / ' -> \u00ab \u00bb \u201c \u201d",
+                        "description": "Right Option + [ / ] / ' -> « » “ ”",
                         "manipulators": [
                             {
                                 "from": {
@@ -24,7 +24,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "/usr/bin/osascript -e 'tell application \"System Events\" to keystroke \"\u00ab\"'"
+                                        "shell_command": "/usr/bin/osascript -e 'tell application \"System Events\" to keystroke \"«\"'"
                                     }
                                 ],
                                 "type": "basic"
@@ -43,7 +43,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "/usr/bin/osascript -e 'tell application \"System Events\" to keystroke \"\u00bb\"'"
+                                        "shell_command": "/usr/bin/osascript -e 'tell application \"System Events\" to keystroke \"»\"'"
                                     }
                                 ],
                                 "type": "basic"
@@ -62,7 +62,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "/usr/bin/osascript -e 'tell application \"System Events\" to keystroke \"\u201c\"'"
+                                        "shell_command": "/usr/bin/osascript -e 'tell application \"System Events\" to keystroke \"“\"'"
                                     }
                                 ],
                                 "type": "basic"
@@ -82,7 +82,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "/usr/bin/osascript -e 'tell application \"System Events\" to keystroke \"\u201d\"'"
+                                        "shell_command": "/usr/bin/osascript -e 'tell application \"System Events\" to keystroke \"”\"'"
                                     }
                                 ],
                                 "type": "basic"
@@ -353,10 +353,10 @@
                         ]
                     },
                     {
-                        "description": "Hyper Application \u2014 FIXED for Desktop 1 (Firefox, Firefox DE, Transmit)",
+                        "description": "Hyper Application — FIXED for Desktop 1 (Firefox, Firefox DE, Transmit)",
                         "manipulators": [
                             {
-                                "description": "a = Finder",
+                                "description": "a = Antigravity",
                                 "from": {
                                     "key_code": "a",
                                     "modifiers": {
@@ -370,13 +370,13 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -a Finder"
+                                        "shell_command": "open -b com.google.GeminiMacOS"
                                     }
                                 ],
                                 "type": "basic"
                             },
                             {
-                                "description": "w = Firefox Developer Edition (Desktop 1, reliable)",
+                                "description": "w = Safari",
                                 "from": {
                                     "key_code": "w",
                                     "modifiers": {
@@ -385,15 +385,12 @@
                                             "right_control",
                                             "right_shift",
                                             "right_option"
-                                        ],
-                                        "optional": [
-                                            "any"
                                         ]
                                     }
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "/usr/bin/osascript -e 'tell application \"System Events\" to key code 18 using control down' -e 'delay 0.4' -e 'tell application id \"org.mozilla.firefoxdeveloperedition\" to activate' -e 'delay 0.1' -e 'tell application id \"org.mozilla.firefoxdeveloperedition\" to activate'"
+                                        "shell_command": "open -a Safari"
                                     }
                                 ],
                                 "type": "basic"
@@ -419,11 +416,12 @@
                                 "type": "basic"
                             },
                             {
-                                "description": "q = Chrome",
+                                "description": "Shift q = Chrome (ddkeech@gmail.com)",
                                 "from": {
                                     "key_code": "q",
                                     "modifiers": {
                                         "mandatory": [
+                                            "left_shift",
                                             "right_command",
                                             "right_control",
                                             "right_shift",
@@ -433,7 +431,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -a 'Google Chrome'"
+                                        "shell_command": "/usr/bin/osascript -e 'tell application \"Google Chrome\" to activate' -e 'tell application \"System Events\" to tell process \"Google Chrome\"' -e 'repeat with m in menu items of menu \"Profiles\" of menu bar 1' -e 'set n to name of m' -e 'if n is not missing value then' -e 'if n is \"Dan\" or n contains \"ddkeech@gmail.com\" then' -e 'click m' -e 'return' -e 'end if' -e 'end if' -e 'end repeat' -e 'end tell'"
                                     }
                                 ],
                                 "type": "basic"
@@ -460,7 +458,27 @@
                                 "type": "basic"
                             },
                             {
-                                "description": "c = ChatGPT",
+                                "description": "q = Chrome (dan@trimarkdigital.com)",
+                                "from": {
+                                    "key_code": "q",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_shift",
+                                            "right_option"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "/usr/bin/osascript -e 'tell application \"Google Chrome\" to activate' -e 'tell application \"System Events\" to tell process \"Google Chrome\"' -e 'repeat with m in menu items of menu \"Profiles\" of menu bar 1' -e 'set n to name of m' -e 'if n is not missing value then' -e 'if n contains \"dan@trimarkdigital.com\" or (n contains \"trimarkdigital.com\" and n contains \"Dan\") then' -e 'click m' -e 'return' -e 'end if' -e 'end if' -e 'end repeat' -e 'end tell'"
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "description": "c = Antigravity",
                                 "from": {
                                     "key_code": "c",
                                     "modifiers": {
@@ -474,7 +492,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -b com.openai.codex"
+                                        "shell_command": "open -b com.google.GeminiMacOS"
                                     }
                                 ],
                                 "type": "basic"
@@ -500,7 +518,7 @@
                                 "type": "basic"
                             },
                             {
-                                "description": "b = Anki",
+                                "description": "b = Transmit",
                                 "from": {
                                     "key_code": "b",
                                     "modifiers": {
@@ -514,13 +532,13 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -a Anki"
+                                        "shell_command": "open -a Transmit"
                                     }
                                 ],
                                 "type": "basic"
                             },
                             {
-                                "description": "e = Firefox (Desktop 1, reliable)",
+                                "description": "e = Notes",
                                 "from": {
                                     "key_code": "e",
                                     "modifiers": {
@@ -529,15 +547,12 @@
                                             "right_control",
                                             "right_shift",
                                             "right_option"
-                                        ],
-                                        "optional": [
-                                            "any"
                                         ]
                                     }
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "/usr/bin/osascript -e 'tell application \"System Events\" to key code 18 using control down' -e 'delay 0.4' -e 'tell application id \"org.mozilla.firefox\" to activate' -e 'delay 0.1' -e 'tell application id \"org.mozilla.firefox\" to activate'"
+                                        "shell_command": "open -a Notes"
                                     }
                                 ],
                                 "type": "basic"
@@ -584,7 +599,7 @@
                                 "type": "basic"
                             },
                             {
-                                "description": "s = Local",
+                                "description": "s = Slack",
                                 "from": {
                                     "key_code": "s",
                                     "modifiers": {
@@ -598,7 +613,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -a Local"
+                                        "shell_command": "open -a Slack"
                                     }
                                 ],
                                 "type": "basic"
@@ -686,7 +701,7 @@
                                 "type": "basic"
                             },
                             {
-                                "description": "f = Notes",
+                                "description": "f = Finder",
                                 "from": {
                                     "key_code": "f",
                                     "modifiers": {
@@ -700,7 +715,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -a notes"
+                                        "shell_command": "open -a Finder"
                                     }
                                 ],
                                 "type": "basic"
@@ -727,7 +742,7 @@
                                 "type": "basic"
                             },
                             {
-                                "description": "g = Safari",
+                                "description": "g = Open clipboard path in Finder",
                                 "from": {
                                     "key_code": "g",
                                     "modifiers": {
@@ -736,15 +751,12 @@
                                             "right_control",
                                             "right_shift",
                                             "right_option"
-                                        ],
-                                        "optional": [
-                                            "any"
                                         ]
                                     }
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -a Safari"
+                                        "shell_command": "/usr/bin/python3 -c 'import os, subprocess, urllib.parse; p = subprocess.check_output([\"/usr/bin/pbpaste\"], text=True, errors=\"ignore\").strip().strip(\"\\\"\\x27\"); p = os.path.expanduser(urllib.parse.unquote(urllib.parse.urlparse(p).path) if p.startswith(\"file://\") else p); os.path.exists(p) and subprocess.run([\"/usr/bin/open\"] + ([] if os.path.isdir(p) and not p.endswith(\".app\") else [\"-R\"]) + [p])'"
                                     }
                                 ],
                                 "type": "basic"
@@ -765,6 +777,71 @@
                                 "to": [
                                     {
                                         "shell_command": "open -a Messages"
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Hyper Chrome Tabs",
+                        "manipulators": [
+                            {
+                                "description": "1 = Chrome tab: Gmail",
+                                "from": {
+                                    "key_code": "1",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_shift",
+                                            "right_option"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "/usr/bin/osascript -e 'tell application \"Google Chrome\"' -e 'repeat with w in windows' -e 'set i to 1' -e 'repeat with t in tabs of w' -e 'if URL of t contains \"mail.google.com\" then' -e 'set active tab index of w to i' -e 'set index of w to 1' -e 'activate' -e 'return' -e 'end if' -e 'set i to i + 1' -e 'end repeat' -e 'end repeat' -e 'activate' -e 'if (count of windows) is 0 then' -e 'make new window' -e 'set URL of active tab of front window to \"https://mail.google.com\"' -e 'else' -e 'make new tab at end of tabs of front window with properties {URL:\"https://mail.google.com\"}' -e 'end if' -e 'end tell'"
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "description": "2 = Chrome tab: Trimark.ai",
+                                "from": {
+                                    "key_code": "2",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_shift",
+                                            "right_option"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "/usr/bin/osascript -e 'tell application \"Google Chrome\"' -e 'repeat with w in windows' -e 'set i to 1' -e 'repeat with t in tabs of w' -e 'if URL of t contains \"trimark.ai\" then' -e 'set active tab index of w to i' -e 'set index of w to 1' -e 'activate' -e 'return' -e 'end if' -e 'set i to i + 1' -e 'end repeat' -e 'end repeat' -e 'activate' -e 'if (count of windows) is 0 then' -e 'make new window' -e 'set URL of active tab of front window to \"https://trimark.ai\"' -e 'else' -e 'make new tab at end of tabs of front window with properties {URL:\"https://trimark.ai\"}' -e 'end if' -e 'end tell'"
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "description": "3 = Chrome tab: Kinsta",
+                                "from": {
+                                    "key_code": "3",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_shift",
+                                            "right_option"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "/usr/bin/osascript -e 'tell application \"Google Chrome\"' -e 'repeat with w in windows' -e 'set i to 1' -e 'repeat with t in tabs of w' -e 'if URL of t contains \"kinsta.com\" then' -e 'set active tab index of w to i' -e 'set index of w to 1' -e 'activate' -e 'return' -e 'end if' -e 'set i to i + 1' -e 'end repeat' -e 'end repeat' -e 'activate' -e 'if (count of windows) is 0 then' -e 'make new window' -e 'set URL of active tab of front window to \"https://my.kinsta.com\"' -e 'else' -e 'make new tab at end of tabs of front window with properties {URL:\"https://my.kinsta.com\"}' -e 'end if' -e 'end tell'"
                                     }
                                 ],
                                 "type": "basic"
